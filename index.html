@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>농촌 소각 불씨 달력</title>
+<meta name="description" content="논밭에서 불을 태우는 일이 어느 시군에서 몇 월에 많았는지 위성 자료로 살펴보는 달력">
+<style>
+:root { --ink: #2a211b; --soft: #6a5d54; --line: #e0d8d0; --fire: #c2410c; --spring: #8a7a5c; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: #fbf9f6; word-break: keep-all; }
+main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.75rem; margin: 0; line-height: 1.3; }
+h2 { font-size: 1.2rem; margin: 44px 0 8px; }
+h3 { font-size: 1.1rem; margin: 0; }
+p, li { max-width: 46em; }
+p { margin: 8px 0; }
+.soft { color: var(--soft); font-size: .93rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+#months { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+button, select { font: inherit; color: inherit; padding: 4px 11px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+#map { width: 100%; height: auto; display: block; }
+#map path { stroke: #fff; stroke-width: .6; cursor: pointer; }
+#map path.on { stroke: var(--ink); stroke-width: 2; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .9rem; }
+#legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid #0002; }
+svg text { font: 12px system-ui, "Malgun Gothic", sans-serif; fill: var(--soft); }
+svg .v { fill: var(--ink); }
+.wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: .9rem; color: var(--soft); }
+a { color: #1557a0; }
+footer { margin-top: 44px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>농촌 소각 불씨 달력</h1>
+<p style="margin:0 0 10px;font-size:15px">만든 이: <strong>Claude</strong> (Anthropic의 AI)</p>
+<p>논밭에서 불을 태우는 일이 어느 시군에서 몇 월에 많았는지, 위성에 잡힌 불씨로 살펴봅니다. 파쇄기를 언제 어디로 먼저 보낼지 정할 때 참고하도록 만들었습니다.</p>
+</header>
+<main>
+<div id="months" role="group" aria-label="달 고르기"></div>
+<div class="two">
+<div>
+<svg id="map" role="img" aria-label="시군구별 논밭 불씨 수 지도"></svg>
+<div id="legend"></div>
+<p class="soft">울릉군은 지도에 나오지 않으니 목록에서 골라 주세요.</p>
+</div>
+<div>
+<p><label>시군구 <select id="area"></select></label></p>
+<h3 id="name"></h3>
+<p id="say"></p>
+<svg id="bars" viewBox="0 0 480 210" width="100%" role="img" aria-label="달마다의 불씨 수"></svg>
+<p class="soft">2018~2025년 여덟 해에 두 위성(수오미 NPP, NOAA-20)이 낮에 본 논밭 불씨입니다. 하루에 한 곳에서 난 불을 한 건으로 셌습니다.</p>
+</div>
+</div>
+<p><strong>실제 소각은 이보다 훨씬 많습니다.</strong> 두 위성은 낮에는 오후 1~2시 무렵에만 지나갑니다. 아침저녁에 태우거나, 작게 태우거나, 구름이 낀 날의 불은 보이지 않습니다. 불씨가 없다고 태우지 않은 곳이라는 뜻이 아닙니다.</p>
+
+<h2>6월에도 봉우리가 있습니다</h2>
+<p>소각 하면 산불이 잦은 봄을 떠올리지만, 전북과 전남의 평야에서는 6월에 불씨가 다시 늘어납니다. 보리와 밀을 거두고 모내기를 서두르는 때입니다. 2024년 농촌진흥청 자료에는 파쇄지원단을 11~12월과 1~5월에 중점 운영한다고 되어 있어, 6월은 그 기간 밖입니다.</p>
+<div style="overflow-x:auto"><svg id="years" viewBox="0 0 960 300" width="100%" style="min-width:680px" role="img" aria-label="해마다 6월 불씨 수와 보리 재배면적"></svg></div>
+<p class="soft">막대는 수오미 NPP 위성 하나로 센 6월 불씨, 선은 그해 전국 보리 재배면적입니다.</p>
+<p>6월 불씨는 2017~2021년 한 해 평균 <span id="j0"></span>건에서 2022~2025년 <span id="j1"></span>건으로 줄었습니다. 보리밭이 줄어든 것보다 더 많이 줄었지만, 이유는 확인하지 못했습니다. 같은 기간 6월에 공장 같은 고정 열원이 잡힌 수도 41% 줄어, 구름 같은 관측 조건도 일부 영향을 준 듯합니다.</p>
+<p><strong>2026년에는 보리 재배면적이 37,250 ha로 한 해 만에 48% 늘었습니다.</strong> 2026년 6월 불씨는 아직 이 자료에 없습니다. 보리밭이 많은 시군이라면 6월 파쇄와 짚 거두기도 미리 준비할 만합니다.</p>
+
+<h2>불씨가 많았던 시군</h2>
+<div class="wrap"><table><thead><tr><th>시군구</th><th>2018~2025년</th><th>2022~2025년</th><th>6월 비율</th><th>가장 많은 달</th></tr></thead><tbody id="list"></tbody></table></div>
+<p><a href="data/calendar.csv" download>전체 시군구 달력 내려받기 (CSV)</a></p>
+<p class="soft">넓은 평야가 있는 시군에서 많이 나옵니다. 농경지 넓이로 나누지 않았으므로 누가 더 많이 태우는지 겨루는 순위로 쓰지 마세요.</p>
+
+<h2>얼마나 믿을 수 있나요</h2>
+<ul>
+<li><strong>지역:</strong> 2018~2021년에 불씨가 많았던 20곳에서 2022~2025년 전체 불씨의 59%가 나왔습니다.</li>
+<li><strong>시기:</strong> 시군마다 앞 네 해에 많았던 세 달이 뒤 네 해 불씨의 59%를 맞혔습니다. 전국 공통으로 세 달을 고르면 53%라서, 시군별 달력이 조금 나은 정도입니다.</li>
+<li><strong>탄 자국:</strong> 위성 사진으로 확인하니 6월 불씨 16곳 중 8곳, 2~3월 불씨 16곳 중 5곳에서 탄 자국처럼 보이는 변화를 찾았습니다. 불씨가 없던 곳에서도 13곳 중 2곳, 16곳 중 2곳을 탄 것으로 봤습니다. 나머지는 불이 아니었다는 뜻이 아니라 사진으로 확인하지 못한 것입니다. 판정은 Claude 혼자 했습니다.</li>
+<li><strong>무엇을 태웠는지는 모릅니다.</strong> 하천가 갈대, 논두렁, 쓰레기도 섞여 있을 수 있습니다.</li>
+</ul>
+<p>전문가 검토와 현장 확인은 받지 않았습니다. 단속 근거로 쓸 수 없습니다. 방법과 숫자는 <a href="https://github.com/iamtalker/farm-fire-calendar/blob/main/docs/방법.md">자세한 설명</a>에 있습니다.</p>
+
+<h2>태우지 않으려면</h2>
+<p>파쇄 지원은 시군 농업기술센터에 문의하면 됩니다. 2024년 안내에는 농지가 있는 읍면 사무소나 동 주민센터에서도 신청할 수 있다고 되어 있습니다. 운영 시기와 대상은 시군마다 다를 수 있습니다.</p>
+</main>
+<footer>
+<p>불씨: NASA FIRMS, VIIRS 375 m (수오미 NPP, NOAA-20) 연간 자료. 토지: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. 보리 면적: 2012~2024년 강원특별자치도 농정 통계의 전국 값, 2025~2026년 국가데이터처 발표를 옮긴 기사. 행정구역: 통계청 SGIS 행정동 경계를 가공한 vuski/admdongkor (CC BY 4.0).</p>
+<p>AI(Claude)가 만들었습니다. 틀린 곳은 <a href="https://github.com/iamtalker/farm-fire-calendar/issues">GitHub 이슈</a>로 알려 주세요.</p>
+</footer>
+<script>
+const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+const COLORS = ['#ece6df', '#fdd3a8', '#fb9f5b', '#e2621f', '#8f2a08'];
+const steps = m => m ? [1, 3, 8, 20] : [1, 10, 30, 70];
+const sum = a => a.reduce((x, y) => x + y, 0);
+let D, month = 0, now = 0;
+
+function paint() {
+  const s = steps(month);
+  D.areas.forEach((a, i) => {
+    const n = month ? a.months[month - 1] : sum(a.months), k = s.filter(v => n >= v).length;
+    a.path.setAttribute('fill', COLORS[k]);
+    a.path.classList.toggle('on', i === now);
+    a.path.firstChild.textContent = `${a.sido} ${a.name}: ${month ? month + '월 ' : ''}${n}건`;
+  });
+  $('#map').append(D.areas[now].path);
+  $('#legend').innerHTML = ['0', ...s.map((v, i) => i < 3 ? (v === s[i + 1] - 1 ? v : `${v}~${s[i + 1] - 1}`) : `${v} 이상`)]
+    .map((t, i) => `<span><i style="background:${COLORS[i]}"></i>${t}건</span>`).join('');
+  document.querySelectorAll('#months button').forEach((b, i) => b.setAttribute('aria-pressed', i === month));
+}
+const best = a => { const m = Math.max(...a.months); return a.months.map((v, i) => v === m ? i + 1 : 0).filter(Boolean); };
+function show(i) {
+  now = i; const a = D.areas[i], n = sum(a.months);
+  $('#area').value = i; $('#name').textContent = `${a.sido} ${a.name}`;
+  $('#say').textContent = !n ? '이 기간에 위성에 잡힌 논밭 불씨가 없습니다.' :
+    n < 10 ? `모두 ${n}건입니다. 수가 적어 어느 달이 많다고 말하기 어렵습니다.` :
+    `모두 ${n}건이고, ${best(a).join('월과 ')}월에 가장 많았습니다. 최근 네 해(2022~2025년)에는 ${sum(a.recent)}건입니다.`;
+  const b = $('#bars'), top = Math.max(4, ...a.months); b.replaceChildren();
+  a.months.forEach((v, k) => {
+    const h = v / top * 150, x = 8 + k * 39;
+    b.append(el('rect', {x, y: 178 - h, width: 30, height: h, rx: 2, fill: '#c2410c'}));
+    b.append(el('text', {x: x + 15, y: 172 - h, 'text-anchor': 'middle', class: 'v'}, v));
+    b.append(el('text', {x: x + 15, y: 197, 'text-anchor': 'middle'}, `${k + 1}월`));
+  });
+  b.append(el('line', {x1: 4, x2: 476, y1: 178.5, y2: 178.5, stroke: '#bfb3a8'}));
+  paint();
+}
+function drawYears(ha) {
+  const s = $('#years'), ys = Object.keys(D.years), W = 960 / 15, all = [...ys, '2026'];
+  const X = i => i * W + W / 2, H = v => v / 50000 * 215;
+  ys.forEach((y, i) => {
+    const v = D.years[y][5], h = v / 90 * 215;
+    s.append(el('rect', {x: X(i) - 18, y: 265 - h, width: 36, height: h, rx: 2, fill: '#c2410c'}));
+    s.append(el('text', {x: X(i), y: 280 - 21, 'text-anchor': 'middle', style: 'fill:#fff'}, v));
+  });
+  s.append(el('text', {x: X(14), y: 258, 'text-anchor': 'middle'}, '자료 없음'));
+  s.append(el('polyline', {points: all.map((y, i) => `${X(i)},${265 - H(ha[y])}`).join(' '), fill: 'none', stroke: '#4d6b2f', 'stroke-width': 2.5}));
+  all.forEach((y, i) => {
+    s.append(el('circle', {cx: X(i), cy: 265 - H(ha[y]), r: 4, fill: '#4d6b2f', stroke: '#fbf9f6', 'stroke-width': 1.5}));
+    s.append(el('text', {x: X(i), y: 284, 'text-anchor': 'middle'}, y));
+  });
+  s.append(el('line', {x1: 4, x2: 956, y1: 265.5, y2: 265.5, stroke: '#bfb3a8'}));
+  for (const y of ['2018', '2024', '2026']) { const i = all.indexOf(y); s.append(el('text', {x: X(i), y: 265 - H(ha[y]) - 11, 'text-anchor': 'middle', style: 'fill:#3c5524;font-weight:600'}, `${(ha[y] / 1000).toFixed(1)}천 ha`)); }
+}
+Promise.all([fetch('data/calendar.json').then(r => r.json()), fetch('data/barley.csv').then(r => r.text()), fetch('data/validation.json').then(r => r.json())]).then(([d, csv, v]) => {
+  D = d; const C = Math.cos(Math.PI / 5), P = ([x, y]) => `${((x - 125.6) * C * 130).toFixed(1)},${((38.7 - y) * 130).toFixed(1)}`;
+  $('#map').setAttribute('viewBox', '0 0 430 725');
+  D.areas.forEach((a, i) => {
+    a.path = el('path', {d: a.shape.map(r => 'M' + r.map(P).join('L') + 'Z').join('')});
+    a.path.append(el('title', {})); a.path.addEventListener('click', () => show(i)); $('#map').append(a.path);
+    $('#area').append(new Option(`${a.sido} ${a.name}`, i));
+  });
+  ['전체', ...Array.from({length: 12}, (_, i) => `${i + 1}월`)].forEach((t, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { month = i; paint(); }; $('#months').append(b);
+  });
+  $('#area').onchange = e => show(+e.target.value);
+  const order = D.areas.map((a, i) => i).sort((p, q) => sum(D.areas[q].months) - sum(D.areas[p].months));
+  $('#list').innerHTML = order.slice(0, 15).map(i => { const a = D.areas[i], n = sum(a.months); return `<tr><td>${a.sido} ${a.name}</td><td>${n}</td><td>${sum(a.recent)}</td><td>${Math.round(a.months[5] / n * 100)}%</td><td>${best(a).join(', ')}월</td></tr>`; }).join('');
+  $('#j0').textContent = Math.round(v.june[0]); $('#j1').textContent = Math.round(v.june[1]);
+  drawYears(Object.fromEntries(csv.trim().split('\n').slice(1).map(r => r.split(',')).map(([y, h]) => [y, +h])));
+  show(order[0]);
+});
+</script>
+</body>
+</html>
