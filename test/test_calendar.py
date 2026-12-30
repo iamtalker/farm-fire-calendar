@@ -68,6 +68,15 @@ class Published(unittest.TestCase):
         self.assertEqual((ph["6월"], ph["2~3월"]), ({"불씨": [8, 16], "비교": [2, 13]}, {"불씨": [5, 16], "비교": [2, 16]}))
         self.assertEqual(round((1 - v["fixed_june"][1] / v["fixed_june"][0]) * 100), 41)
 
+    def test_clear_days(self):
+        r = load("june_clear.csv"); k = list(r[0])
+        rate = lambda a, b: sum(int(x[k[3]]) for x in r if a <= int(x["해"]) <= b) / sum(int(x[k[2]]) for x in r if a <= int(x["해"]) <= b)
+        self.assertEqual([f"{rate(*p):.2f}" for p in ((2012, 2016), (2017, 2021), (2022, 2025))], ["0.50", "1.18", "0.40"])
+        for f in ("index.html", "README.md", "docs/방법.md"):
+            t = open(f"{ROOT}/{f}", encoding="utf-8").read()
+            for s in ("0.50", "1.18", "0.40"):
+                self.assertIn(s, t, f)
+
     def test_photo_table(self):
         c = load("photo_check.csv")
         for r in c:

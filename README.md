@@ -10,7 +10,7 @@
 
 - **전북과 전남의 평야에서는 6월에도 불씨가 많습니다.** 보리와 밀을 거두고 모내기를 서두르는 때입니다. 2018~2025년 김제시는 246건 중 111건, 부안군은 90건 중 49건, 영광군은 69건 중 45건이 6월이었습니다.
 - 2024년 [농촌진흥청 자료](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156614692)에는 파쇄지원단을 11~12월과 1~5월에 중점 운영한다고 되어 있습니다. 6월은 그 기간 밖입니다.
-- **6월 불씨는 2022년부터 크게 줄었습니다.** 2017~2021년 한 해 평균 57건에서 2022~2025년 14건이 되었습니다. 다른 센서(MODIS)에서도 줄었습니다. 이유는 확인하지 못했습니다. 보리밭이 줄었고, 같은 기간 6월에 공장 같은 고정 열원이 잡힌 수도 41% 줄어 관측 조건의 영향도 있는 듯합니다.
+- **6월 불씨는 2022년부터 크게 줄었습니다.** 2017~2021년 한 해 평균 57건에서 2022~2025년 14건이 되었습니다. 다른 센서(MODIS)에서도 줄었습니다. 맑고 마른 날만 세어도 하루당 1.18건에서 0.40건으로 줄어 날씨 탓만은 아닙니다. 다만 2012~2016년도 0.50건이라, 2017~2021년이 유난히 많았던 때로 보는 편이 맞습니다. 이유는 확인하지 못했습니다. 같은 기간 6월에 공장 같은 고정 열원이 잡힌 수는 41% 줄었습니다.
 - 2026년 보리 재배면적은 37,250 ha로 한 해 만에 48% 늘었습니다. 2026년 불씨 자료는 아직 없어 다시 늘었는지는 모릅니다.
 
 ## 얼마나 믿을 수 있나
@@ -47,6 +47,7 @@ python -m unittest discover test
 코드는 MIT입니다. `data/`는 아래 자료를 가공한 것으로 각 출처의 조건을 따릅니다.
 
 - 불씨: NASA FIRMS, VIIRS 375 m Active Fire (수오미 NPP, NOAA-20)와 MODIS 연간 나라별 자료, https://firms.modaps.eosdis.nasa.gov/country/
+- 날씨: [Open-Meteo](https://open-meteo.com/) 과거 날씨, CC BY 4.0
 - 토지: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0
 - 사진 확인: Contains modified Copernicus Sentinel data 2018-2025 (Sentinel-2 L2A, Earth Search로 받음)
 - 보리 재배면적: 2012~2024년은 [강원특별자치도 자료](https://state.gwd.go.kr/portal/partinfo/livestock/production/foodCrop/barley)의 전국 값, 2025~2026년은 국가데이터처 조사 결과를 옮긴 [기사](https://www.dazabi.com/insurance_magazine/article.php?id=28271). 통계 원문과는 대조하지 못했습니다.
