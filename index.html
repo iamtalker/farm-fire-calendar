@@ -168,7 +168,8 @@ Promise.all([fetch('data/calendar.json').then(r => r.json()), fetch('data/barley
   $('#list').innerHTML = order.slice(0, 15).map(i => { const a = D.areas[i], n = sum(a.months); return `<tr><td>${a.sido} ${a.name}</td><td>${n}</td><td>${sum(a.recent)}</td><td>${Math.round(a.months[5] / n * 100)}%</td><td>${best(a).join(', ')}월</td></tr>`; }).join('');
   $('#j0').textContent = Math.round(v.june[0]); $('#j1').textContent = Math.round(v.june[1]);
   drawYears(Object.fromEntries(csv.trim().split('\n').slice(1).map(r => r.split(',')).map(([y, h]) => [y, +h])));
-  show(order[0]);
+  const asked = decodeURIComponent(location.hash.slice(1)), at = D.areas.findIndex(a => `${a.sido} ${a.name}` === asked); // 모음 페이지에서 시군구를 넘겨받는다
+  show(at < 0 ? order[0] : at);
 });
 </script>
 </body>
